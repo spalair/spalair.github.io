@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>外档处 · 公开寄存目录</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#efe9dc; --card:#f7f3ea; --ink:#2b2620;
+    --sub:#7a7266; --line:#c9c0ad; --seal:#8c3a2e; --link:#4a5a6a;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:'Noto Serif SC',serif;
+    font-size:16px; line-height:1.9;
+  }
+  .sheet{max-width:860px; margin:0 auto; padding:48px 24px 96px;}
+  header{border-top:2px solid var(--ink); border-bottom:1px solid var(--line);
+    padding:20px 4px 14px; margin-bottom:8px;}
+  header .org{font-size:20px; font-weight:500; letter-spacing:.12em;}
+  header .meta{display:flex; justify-content:space-between;
+    font-size:13px; color:var(--sub); margin-top:6px;}
+  nav{font-size:14px; padding:10px 4px; border-bottom:1px solid var(--line);
+    margin-bottom:40px;}
+  nav a{color:var(--link); text-decoration:none; margin-right:2em;}
+  nav a:hover{color:var(--ink); text-decoration:underline;}
+  h1{font-size:17px; font-weight:500; letter-spacing:.25em; margin-bottom:6px;}
+  .note{font-size:13px; color:var(--sub); margin-bottom:28px;}
+  table{width:100%; border-collapse:collapse; background:var(--card);
+    font-size:14px;}
+  th,td{border:1px solid var(--line); padding:9px 12px; text-align:left;
+    vertical-align:top;}
+  th{font-weight:500; background:#eee8d9; letter-spacing:.08em;}
+  tr:hover td{background:#eee8d9;}
+  .no{font-family:'JetBrains Mono',monospace; font-size:13px; white-space:nowrap;}
+  .date{font-family:'JetBrains Mono',monospace; font-size:13px; white-space:nowrap;}
+  a.entry{color:var(--link); text-decoration:none;}
+  a.entry:hover{color:var(--ink); text-decoration:underline;}
+  .grade{display:inline-block; font-size:12px; border:1px solid var(--ink);
+    padding:0 6px; letter-spacing:.15em;}
+  .grade.restricted{border-color:var(--seal); color:var(--seal);}
+  .annot{font-size:13px; color:var(--sub); font-style:italic; margin-top:14px;
+    padding-left:4px;}
+  footer{margin-top:80px; padding-top:14px; border-top:1px solid var(--line);
+    font-size:12px; color:var(--sub); display:flex; justify-content:space-between;}
+  footer a{color:var(--sub);}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <header>
+    <div class="org">模理院大档案馆 · 外部档案分部</div>
+    <div class="meta">
+      <span>公开寄存目录 · 远程调阅通路</span>
+      <span>依 IPA.ARC-REG-007 设立</span>
+    </div>
+  </header>
+
+  <nav>
+    <a href="index.html">登记簿</a>
+    <a href="about.html">规程</a>
+  </nav>
+
+  <h1>寄存文献登记簿</h1>
+  <p class="note">
+    本目录收录经外档处登记、准予公开调阅之寄存文献。
+    定级为「存目」者，原件藏主馆限制区，本处仅存条目。
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>外档号</th><th>题名</th><th>著者 / 寄存方</th>
+        <th>成文</th><th>定级</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="no">WD-DEX-0001</td>
+        <td><a class="entry" href="entries/wd-dex-0001.html">论魔素运动的动力学残迹及其势场效应</a></td>
+        <td>S·G·瓦伦汀 / 索伦廷学院</td>
+        <td class="date">L.O.001</td>
+        <td><span class="grade">公开</span></td>
+      </tr>
+      <tr>
+        <td class="no">WD-DEX-0002</td>
+        <td><a class="entry" href="entries/wd-dex-0002.html">关于高频构筑振荡幂次关系的初步测量报告</a></td>
+        <td>实证验证署</td>
+        <td class="date">L.O.001</td>
+        <td><span class="grade">公开</span></td>
+      </tr>
+      <tr>
+        <td class="no">WD-HIS-0003</td>
+        <td>双旋向对称消去实验报告（DA-071-047）</td>
+        <td>S·G·瓦伦汀 / 索伦廷学院</td>
+        <td class="date">L.O.−68</td>
+        <td><span class="grade restricted">存目</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="annot">复本核讫，其一有水渍，已另函注明。—— L.O.001.211，瑟兰记</p>
+
+  <footer>
+    <span>外档处 · 远程通路试行中</span>
+    <span>本站为架空世界观创作项目 · <a href="https://github.com/你的用户名">仓库</a></span>
+  </footer>
+
+</div>
+</body>
+</html>
