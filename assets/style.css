@@ -1,0 +1,172 @@
+/* ============================================
+   外档处 · 全站样式  v1.0
+   ============================================ */
+:root{
+  --paper:#efe9dc;
+  --card:#f7f3ea;
+  --card-hover:#eee8d9;
+  --ink:#2b2620;
+  --sub:#7a7266;
+  --line:#c9c0ad;
+  --seal:#8c3a2e;
+  --link:#4a5a6a;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:auto;}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Noto Serif SC','Source Han Serif SC',serif;
+  font-size:16px;
+  line-height:1.9;
+}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace;}
+
+/* ---- 页面骨架 ---- */
+.sheet{max-width:880px;margin:0 auto;padding:44px 24px 90px;}
+
+header.doc-head{
+  border-top:3px double var(--ink);
+  border-bottom:1px solid var(--line);
+  padding:18px 4px 12px;
+}
+.doc-head .org{font-size:20px;font-weight:500;letter-spacing:.12em;}
+.doc-head .meta{
+  display:flex;justify-content:space-between;flex-wrap:wrap;
+  font-size:13px;color:var(--sub);margin-top:6px;gap:4px 16px;
+}
+
+nav.doc-nav{
+  font-size:14px;padding:10px 4px;
+  border-bottom:1px solid var(--line);margin-bottom:36px;
+}
+nav.doc-nav a{
+  color:var(--link);text-decoration:none;margin-right:2em;
+  padding-bottom:2px;
+}
+nav.doc-nav a:hover{color:var(--ink);border-bottom:1px solid var(--ink);}
+nav.doc-nav a[aria-current="page"]{
+  color:var(--ink);border-bottom:2px solid var(--ink);font-weight:500;
+}
+
+h1{font-size:17px;font-weight:500;letter-spacing:.22em;margin-bottom:6px;}
+h2{font-size:15px;font-weight:500;letter-spacing:.1em;
+   margin:36px 0 12px;padding-left:10px;
+   border-left:3px solid var(--ink);}
+.note{font-size:13px;color:var(--sub);margin-bottom:26px;}
+
+/* ---- 登记簿表格 ---- */
+table.ledger{
+  width:100%;border-collapse:collapse;
+  background:var(--card);font-size:14px;
+}
+.ledger th,.ledger td{
+  border:1px solid var(--line);padding:9px 12px;
+  text-align:left;vertical-align:top;
+}
+.ledger th{
+  font-weight:500;background:var(--card-hover);
+  letter-spacing:.08em;white-space:nowrap;
+}
+.ledger tbody tr[data-href]{cursor:pointer;}
+.ledger tbody tr[data-href]:hover td{background:var(--card-hover);}
+.ledger tbody tr[data-href]:hover td:first-child{
+  box-shadow:inset 3px 0 0 var(--ink);
+}
+.ledger tbody tr:focus-visible{outline:2px solid var(--seal);outline-offset:-2px;}
+.ledger a{color:var(--link);text-decoration:none;}
+.ledger tr:hover a{color:var(--ink);text-decoration:underline;}
+
+/* ---- 徽章：状态码 / 调阅级 ---- */
+.badge{
+  display:inline-block;font-size:12px;line-height:1.6;
+  padding:0 7px;letter-spacing:.12em;white-space:nowrap;
+  border:1px solid var(--ink);
+}
+.badge.act{border-color:var(--ink);color:var(--ink);}
+.badge.drf{border-style:dashed;color:var(--sub);border-color:var(--sub);}
+.badge.obs{color:var(--sub);border-color:var(--line);text-decoration:line-through;}
+.badge.open{border-color:var(--ink);}
+.badge.listed{border-color:var(--seal);color:var(--seal);}
+
+/* ---- 档案卡（条目详情页） ---- */
+.card{
+  background:var(--card);border:1px solid var(--line);
+  padding:30px 34px;margin-bottom:28px;
+}
+.card .entry-no{font-size:13px;color:var(--sub);letter-spacing:.05em;}
+.card .entry-title{font-size:21px;font-weight:500;margin:8px 0 22px;line-height:1.6;}
+dl.fields{
+  display:grid;grid-template-columns:7.5em 1fr;
+  gap:7px 18px;font-size:14px;
+  border-top:1px solid var(--line);padding-top:18px;
+}
+dl.fields dt{color:var(--sub);text-align:right;}
+dl.fields dd{color:var(--ink);}
+.abstract{
+  margin-top:22px;padding-top:16px;
+  border-top:1px solid var(--line);font-size:15px;
+}
+.abstract h3{font-size:13px;color:var(--sub);font-weight:500;
+  letter-spacing:.2em;margin-bottom:8px;}
+
+/* ---- 按钮 ---- */
+.btn{
+  display:inline-block;
+  background:var(--ink);color:var(--paper);
+  font-family:inherit;font-size:14px;letter-spacing:.15em;
+  padding:10px 26px;margin-top:26px;
+  border:1px solid var(--ink);
+  text-decoration:none;cursor:pointer;
+  transition:background-color .12s linear;
+}
+.btn:hover{background:var(--seal);border-color:var(--seal);}
+.btn:active{transform:translateY(1px);}
+.btn:focus-visible{outline:2px solid var(--seal);outline-offset:3px;}
+.btn .sub{font-size:12px;letter-spacing:.05em;opacity:.75;margin-left:.6em;}
+
+.btn-disabled{
+  display:inline-block;font-size:14px;letter-spacing:.15em;
+  padding:10px 26px;margin-top:26px;
+  border:1px dashed var(--sub);color:var(--sub);
+  cursor:not-allowed;user-select:none;
+}
+
+/* ---- 批注 ---- */
+.annot{
+  font-size:13px;color:var(--sub);font-style:italic;
+  margin-top:16px;padding-left:4px;
+}
+
+/* ---- 规范文档页（reg.html） ---- */
+.norm table{width:100%;border-collapse:collapse;background:var(--card);
+  font-size:14px;margin:10px 0 18px;}
+.norm th,.norm td{border:1px solid var(--line);padding:7px 11px;text-align:left;}
+.norm th{background:var(--card-hover);font-weight:500;}
+.norm p{margin-bottom:12px;}
+.norm ol,.norm ul{margin:0 0 14px 2em;}
+
+/* ---- 403 ---- */
+.block-403{
+  max-width:560px;margin:14vh auto 0;
+  background:var(--card);border:1px solid var(--seal);
+  padding:36px 40px;
+}
+.block-403 h1{color:var(--seal);letter-spacing:.3em;border:none;}
+.block-403 p{font-size:14px;margin-top:14px;}
+
+footer.doc-foot{
+  margin-top:76px;padding-top:13px;
+  border-top:1px solid var(--line);
+  font-size:12px;color:var(--sub);
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;
+}
+footer.doc-foot a{color:var(--sub);}
+
+@media (max-width:640px){
+  .sheet{padding:28px 14px 70px;}
+  dl.fields{grid-template-columns:1fr;gap:2px;}
+  dl.fields dt{text-align:left;font-size:12px;}
+  .ledger{font-size:13px;}
+  .ledger th,.ledger td{padding:7px 8px;}
+}
